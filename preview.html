@@ -84,7 +84,7 @@ b, strong { font-weight: 700; }
 .side-nav {
     position: fixed; right: 14px; top: 20px; z-index: 50;
     background: rgba(255,255,255,.96); border: 1px solid var(--orange-line); border-radius: 18px;
-    padding: 10px 8px; width: 118px; box-shadow: 0 8px 24px rgba(51,38,30,.08);
+    padding: 10px 8px; width: 132px; box-shadow: 0 8px 24px rgba(51,38,30,.08);
     transition: top .35s ease;
 }
 .side-nav.in-frame { position: absolute; }
@@ -101,7 +101,7 @@ b, strong { font-weight: 700; }
 .side-nav .nav-toggle { display: none; }
 
 /* 넓은 화면: 본문 옆에 메뉴 / 좁은 화면: 버튼으로 열기 */
-@media (min-width: 1060px) { .wrap { transform: translateX(-60px); } }
+@media (min-width: 1060px) { .wrap { transform: translateX(-70px); } }
 @media (max-width: 1059px) {
     .topbar { padding-right: 58px; }
     .side-nav { width: auto; padding: 0; background: none; border: none; box-shadow: none; }
@@ -334,7 +334,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
 <nav class="side-nav" id="sideNav">
     <button class="nav-toggle" onclick="document.getElementById('sideNav').classList.toggle('open')" aria-label="메뉴">☰</button>
     <div class="nav-list">
-        <div class="side-nav-title">MENU</div>
+        <div class="side-nav-title">메뉴</div>
         <button data-target="sec-event" class="ev-nav"><i>🎄</i>이벤트</button>
         <button data-target="sec-must"><i>01</i>필독사항</button>
         <button data-target="sec-process"><i>02</i>진행 순서</button>
