@@ -500,12 +500,12 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
                 <!-- 4 -->
                 <div class="panel">
                     <div class="guide">개인작은 특수표정 추가가 불가능해요.</div>
-                    <label class="opt"><div class="opt-name"><input type="checkbox" class="add-chk" data-name="동물귀+페이셜 연동" data-price="30000" onchange="updateCalc()"> 동물귀+페이셜 연동 <span class="opt-price">+30,000</span></div></label>
+                    <div class="opt"><div class="opt-name">동물귀+페이셜 연동 <small style="color:var(--muted)">(최대 1개)</small> <span class="opt-price">+30,000</span></div><div class="qty"><button onclick="changeQty('qty_ear',-1)">−</button><span class="qty-val" id="qty_ear" data-name="동물귀+페이셜 연동" data-price="30000" data-max="1">0</span><button onclick="changeQty('qty_ear',1)">+</button></div></div>
                     <div class="opt"><div class="opt-name">눈 연동 특수표정 (개당) <span class="opt-price">+10,000</span></div><div class="qty"><button onclick="changeQty('qty_eye',-1)">−</button><span class="qty-val" id="qty_eye" data-name="눈 연동 특수표정" data-price="10000">0</span><button onclick="changeQty('qty_eye',1)">+</button></div></div>
                     <div class="opt"><div class="opt-name">얼굴 연동 특수표정 (개당) <span class="opt-price">+20,000</span></div><div class="qty"><button onclick="changeQty('qty_face',-1)">−</button><span class="qty-val" id="qty_face" data-name="얼굴 연동 특수표정" data-price="20000">0</span><button onclick="changeQty('qty_face',1)">+</button></div></div>
                     <div class="opt"><div class="opt-name">간단한 텍스쳐 수정 <span class="opt-price">+5,000</span></div><div class="qty"><button onclick="changeQty('qty_tex1',-1)">−</button><span class="qty-val" id="qty_tex1" data-name="간단한 텍스쳐 수정" data-price="5000">0</span><button onclick="changeQty('qty_tex1',1)">+</button></div></div>
                     <div class="opt"><div class="opt-name">복잡한 텍스쳐 수정 <span class="opt-price">+20,000</span></div><div class="qty"><button onclick="changeQty('qty_tex2',-1)">−</button><span class="qty-val" id="qty_tex2" data-name="복잡한 텍스쳐 수정" data-price="20000">0</span><button onclick="changeQty('qty_tex2',1)">+</button></div></div>
-                    <label class="opt"><div class="opt-name"><input type="checkbox" class="add-chk" data-name="유니티패키지 파일" data-price="50000" onchange="updateCalc()"> 유니티패키지 파일 <span class="opt-price">+50,000</span></div></label>
+                    <div class="opt"><div class="opt-name">유니티패키지 파일 <small style="color:var(--muted)">(최대 1개)</small> <span class="opt-price">+50,000</span></div><div class="qty"><button onclick="changeQty('qty_unity',-1)">−</button><span class="qty-val" id="qty_unity" data-name="유니티패키지 파일" data-price="50000" data-max="1">0</span><button onclick="changeQty('qty_unity',1)">+</button></div></div>
                 </div>
 
                 <div class="w-msg" id="wMsg"></div>
@@ -723,7 +723,7 @@ function onNameInput() {
 }
 function changeQty(id, n) {
     const el = document.getElementById(id);
-    el.textContent = Math.min(5, Math.max(0, parseInt(el.textContent) + n));
+    el.textContent = Math.min(parseInt(el.dataset.max || 5), Math.max(0, parseInt(el.textContent) + n));
     updateCalc();
 }
 function updateCalc() {
