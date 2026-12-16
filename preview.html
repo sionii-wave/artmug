@@ -181,6 +181,9 @@ b, strong { font-weight: 600; }
 .pw-detail .st.on { background: var(--orange-soft); color: var(--orange-deep); }
 .pw-detail .st.off { background: #efe9e5; color: #75685f; }
 .pw-detail .comp-title { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+.pw-detail .comp { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.pw-detail .comp span { font-size: 13px; background: var(--orange-soft); color: var(--ink); padding: 5px 10px; border-radius: 8px; }
+.pw-detail .comp i { font-style: normal; color: var(--orange); font-size: 12px; }
 .pw-detail .close { position: absolute; top: 10px; right: 12px; background: none; border: none; font-size: 20px; color: var(--muted); cursor: pointer; }
 .pw-detail .ask { margin-top: 10px; background: var(--orange); color: #fff; border: none; border-radius: 11px; padding: 11px 16px; font-weight: 600; font-size: 13.5px; cursor: pointer; }
 
@@ -539,13 +542,8 @@ const personalWorks = [
     { img: '시나노개인작1.jpg', name: '개인작 No.1',  base: '시나노', price: 0,      status: 'sold' }
 ];
 
-/* ✏️ 개인작 구성 (= 데뷔패키지 구성) — 임시 문구라 실제 구성으로 바꿔야 해요 */
-const packageItems = [
-    '(임시) 성형',
-    '(임시) 페이셜',
-    '(임시) 기본 헤어 1종 + 기본 의상 1종',
-    '(임시) VSF 파일 전달'
-];
+/* ✏️ 개인작 구성 (= 데뷔패키지 구성) */
+const packageItems = ['맞춤성형', '페이셜', '전용헤어 1', '전용의상 1', '물리세팅', '뚫림방지', '뽀잉눈', '하트표정효과', '실시간그림자'];
 
 /* 구매 옵션 (개인작 외) */
 const packageOptions = [ { name: '데뷔패키지', price: 230000 } ];
@@ -648,7 +646,7 @@ function showDetail(i) {
             <h4>${w.name}</h4>
             <span class="st ${on ? 'on' : 'off'}">${on ? '● 판매중' : '판매완료'}${w.base ? ' · ' + w.base + ' 베이스' : ''}</span>
             <div class="comp-title">구성</div>
-            <ul class="list">${packageItems.map(t => `<li>${t}</li>`).join('')}</ul>
+            <div class="comp">${packageItems.map(t => `<span>${t}</span>`).join('<i>+</i>')}</div>
             ${on ? `<button class="ask" onclick="askFor('${w.img}')">이 개인작 문의하기 →</button>` : ''}
         </div>
         <button class="close" onclick="showDetail(${i})" aria-label="닫기">×</button>`;
