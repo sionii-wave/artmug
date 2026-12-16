@@ -740,7 +740,7 @@ function renderPersonal() {
                 <div class="comp">${packageItems.map(t => `<span>${t}</span>`).join('')}</div>
                 <button class="ask" onclick="askFor('${w.img}')">이 개인작 문의하기 →</button>
             </div>
-        </div>`).join('') : '<div class="box" style="text-align:center;color:var(--muted)">지금은 판매중인 개인작이 없습니다. 곧 새로운 개인작으로 찾아올게요 ᰔ</div>';
+        </div>`).join('') : '<div class="box" style="text-align:center;color:var(--muted)">지금은 판매중인 개인작이 없습니다. 곧 새로운 개인작으로 찾아오겠습니다 ᰔ</div>';
     document.getElementById('sold-grid').innerHTML = sold.map(w => `
         <div class="sold-item" onclick="openModal('${w.img}', event)">
             <div class="sold-thumb"><img src="${w.img}" alt="${w.name}" loading="lazy"><span>판매완료</span></div>
