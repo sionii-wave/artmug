@@ -24,10 +24,10 @@
     --radius: 20px;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
+html, body { margin: 0; padding: 0; background: transparent; }
 body {
     position: relative;
-    background: var(--cream);
+    background: transparent;
     font-family: 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     color: var(--text); font-weight: 400;
     -webkit-font-smoothing: antialiased; word-break: keep-all;
@@ -35,7 +35,7 @@ body {
 img { max-width: 100%; display: block; }
 button { font-family: inherit; }
 b, strong { font-weight: 700; }
-.wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 26px 22px 50px; background: var(--cream); border-radius: 32px; }
 
 /* ---------- 상단 바 ---------- */
 .topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
@@ -85,7 +85,7 @@ b, strong { font-weight: 700; }
     position: fixed; right: 14px; top: 20px; z-index: 50;
     background: rgba(255,255,255,.96); border: 1px solid var(--orange-line); border-radius: 18px;
     padding: 10px 8px; width: 132px; box-shadow: 0 8px 24px rgba(51,38,30,.08);
-    transition: top .35s ease;
+    transition: top .08s linear; will-change: top;
 }
 .side-nav.in-frame { position: absolute; }
 .side-nav-title { font-size: 11px; font-weight: 600; color: var(--muted); text-align: center; padding: 2px 0 8px; border-bottom: 1px solid var(--orange-line); margin-bottom: 6px; }
@@ -101,7 +101,7 @@ b, strong { font-weight: 700; }
 .side-nav .nav-toggle { display: none; }
 
 /* 넓은 화면: 본문 옆에 메뉴 / 좁은 화면: 버튼으로 열기 */
-@media (min-width: 1060px) { .wrap { transform: translateX(-70px); } }
+@media (min-width: 1060px) { .wrap { transform: translateX(-74px); } }
 @media (max-width: 1059px) {
     .topbar { padding-right: 58px; }
     .side-nav { width: auto; padding: 0; background: none; border: none; box-shadow: none; }
@@ -309,6 +309,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
 
 /* ---------- 모바일 ---------- */
 @media (max-width: 760px) {
+    .wrap { border-radius: 0; padding: 20px 14px 40px; }
     .hero { grid-template-columns: 1fr; }
     .hero-img { min-height: 0; aspect-ratio: 16 / 9; }
     .hero-body { padding: 22px 20px; }
@@ -703,15 +704,43 @@ function openModal(src, ev) {
     nav.querySelectorAll('button[data-target]').forEach(b => b.addEventListener('click', () => go(b.dataset.target)));
     const inFrame = window.self !== window.top;
     if (inFrame && 'IntersectionObserver' in window) {
+        /* iframe 안에서는 스크롤 이벤트가 안 오기 때문에,
+           페이지에 얇은 투명 띠를 깔아 두고 화면에 보이는 띠로 현재 위치를 계산해요 */
         nav.classList.add('in-frame');
-        const th = []; for (let i = 0; i <= 1000; i++) th.push(i / 1000);
-        new IntersectionObserver(es => {
-            const e = es[es.length - 1];
-            if (!e.isIntersecting) return;
-            const visTop = e.intersectionRect.top + window.scrollY;
-            nav.style.top = (visTop + 20) + 'px';
+        const STRIP = 40, visible = new Map();
+        const layer = document.createElement('div');
+        layer.style.cssText = 'position:absolute;left:0;top:0;width:1px;pointer-events:none;visibility:hidden;';
+        document.body.appendChild(layer);
+        const th = []; for (let i = 0; i <= 20; i++) th.push(i / 20);
+        const io = new IntersectionObserver(es => {
+            es.forEach(e => {
+                const top = +e.target.dataset.top;
+                if (e.isIntersecting) visible.set(top, top + (e.intersectionRect.top - e.boundingClientRect.top));
+                else visible.delete(top);
+            });
+            if (!visible.size) return;
+            const visTop = Math.min(...visible.values());
+            const maxTop = document.documentElement.scrollHeight - nav.offsetHeight - 20;
+            nav.style.top = Math.min(maxTop, visTop + 20) + 'px';
             markCurrent(visTop + 200);
-        }, { threshold: th }).observe(document.querySelector('.wrap'));
+        }, { threshold: th });
+        function build() {
+            io.disconnect(); visible.clear(); layer.innerHTML = '';
+            const H = document.documentElement.scrollHeight;
+            for (let y = 0; y < H; y += STRIP) {
+                const d = document.createElement('div');
+                d.style.cssText = `position:absolute;left:0;top:${y}px;width:1px;height:${STRIP}px;`;
+                d.dataset.top = y;
+                layer.appendChild(d); io.observe(d);
+            }
+        }
+        build();
+        let lastH = 0, t;
+        new ResizeObserver(() => {
+            const H = document.documentElement.scrollHeight;
+            if (Math.abs(H - lastH) < STRIP) return;
+            lastH = H; clearTimeout(t); t = setTimeout(build, 150);
+        }).observe(document.body);
     } else {
         window.addEventListener('scroll', () => markCurrent(window.scrollY + 200));
     }
