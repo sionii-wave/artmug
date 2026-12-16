@@ -8,6 +8,66 @@
   var frame = document.getElementById('shoni-frame');
   var nav = document.getElementById('shoni-nav');
   var zoom = document.getElementById('shoni-zoom');
+  var CSS = [
+    '#goods_head, #rightInfo, #detailViews, #cont_qna, #cont_after { font-family: Pretendard, system-ui !important; }',
+    '#goods_head *:not(.fa), #rightInfo *:not(.fa), #detailViews > *:not(.fa), #cont_qna *:not(.fa), #cont_after *:not(.fa) { font-family: Pretendard, system-ui !important; letter-spacing: -0.2px; }',
+    '#goods_head .goods_title, #goods_head .goods_title a { color: #33261e !important; }',
+    '#goods_head .making, #goods_head .goods_num { color: #c4500f !important; }',
+    '#profile .nic_name a { color: #33261e !important; font-weight: 700 !important; }',
+    '#receive_Y { background: #f26a24 !important; color: #fff !important; border: none !important; border-radius: 999px !important; }',
+    '#goodsInfo .head, #goodsOrder .head { color: #33261e !important; border-bottom: 2px solid #f26a24 !important; }',
+    '#goodsOrder .goodsTitle_op { color: #33261e !important; font-weight: 600 !important; }',
+    '#payment .totalPrice, #payment .totalPrice font { color: #c4500f !important; }',
+    '#payment .guide .orange, #payment .guide .orange i { color: #c4500f !important; background: none !important; }',
+    '#payment .btn_qna { background: #fff !important; color: #c4500f !important; border: 1.5px solid #f26a24 !important; border-radius: 14px !important; }',
+    '#payment .btn_qna:hover { background: #fff4eb !important; }',
+    '#payment .btn_order { background: #f26a24 !important; color: #fff !important; border: none !important; border-radius: 14px !important; }',
+    '#payment .btn_order:hover { background: #c4500f !important; }',
+    '#goodsOrder .addBtn { background: #8a776b !important; border-radius: 8px !important; }',
+    '#detailViews .s_title, #cont_qna .s_title, #cont_after .s_title { color: #33261e !important; position: relative; padding-left: 18px !important; }',
+    '#detailViews .s_title::before, #cont_qna .s_title::before, #cont_after .s_title::before { content: \'\'; position: absolute; left: 0; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: #f26a24; box-shadow: 0 0 0 4px #ffe0c9; }',
+    '#cont_qna .noticeIcon_o, #cont_qna .noticeIcon_o.orange { color: #c4500f !important; }',
+    '#cont_qna .sBtn1 { background: #f26a24 !important; color: #fff !important; border: none !important; border-radius: 999px !important; }',
+    '#cont_qna .sBtn1:hover { background: #c4500f !important; }',
+    '#cont_qna .answer_per { background: #fff4eb !important; color: #c4500f !important; border: 1px solid #ffe0c9 !important; border-radius: 999px !important; }',
+    '#cont_qna .answer_per font { color: #c4500f !important; }',
+    '#cont_qna th.listTh, #cont_after th.listTh { background: #fff4eb !important; color: #33261e !important; border-top: 2px solid #f26a24 !important; border-bottom: 1px solid #ffe0c9 !important; }',
+    '#cont_qna .line_bottom, #cont_after .line_bottom { border-color: #ffe8d6 !important; background-color: #ffe8d6 !important; }',
+    '#cont_after tbody td { border-color: #ffe8d6 !important; }',
+    '#detailViews .caution.orange, #detailViews .caution.orange a, #detailViews .caution.orange i { color: #c4500f !important; }',
+    '.btn_open_btn { color: #c4500f !important; border-color: #ffe0c9 !important; border-radius: 999px !important; }',
+    '#paging2 a:hover, #paging3 a:hover { color: #c4500f !important; border-color: #f26a24 !important; }',
+    '.shoni-cur { background: #f26a24 !important; border-color: #f26a24 !important; color: #fff !important; }'
+  ].join(' ');
+  if (!document.getElementById('shoni-style')) {
+    var lk = document.createElement('link');
+    lk.rel = 'stylesheet';
+    lk.href = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css';
+    document.head.appendChild(lk);
+    var st = document.createElement('style');
+    st.id = 'shoni-style';
+    st.textContent = CSS;
+    document.head.appendChild(st);
+  }
+  nav.style.fontFamily = 'Pretendard, system-ui';
+  /* 페이지 번호 중 현재 페이지(아트머그 기본 색으로 칠해진 칸)를 주황색으로 */
+  function paintPaging() {
+    ['paging2', 'paging3'].forEach(function (id) {
+      var box = document.getElementById(id);
+      if (!box) return;
+      [].forEach.call(box.querySelectorAll('*'), function (el) {
+        el.classList.remove('shoni-cur');
+        var bg = getComputedStyle(el).backgroundColor;
+        var m = bg.match(/\d+/g);
+        if (m && (m.length < 4 || +m[3] > 0) && !(+m[0] > 235 && +m[1] > 235 && +m[2] > 235) && el.children.length === 0 && /^\d+$/.test(el.textContent.trim())) el.classList.add('shoni-cur');
+      });
+    });
+  }
+  ['paging2', 'paging3'].forEach(function (id) {
+    var box = document.getElementById(id);
+    if (box && window.MutationObserver) new MutationObserver(function () { setTimeout(paintPaging, 0); }).observe(box, { childList: true, subtree: true });
+  });
+  setTimeout(paintPaging, 1500);
   zoom.onclick = function () { zoom.style.display = 'none'; };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') zoom.style.display = 'none'; });
   var secs = [], external = false;
