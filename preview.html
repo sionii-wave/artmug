@@ -149,43 +149,41 @@ b, strong { font-weight: 600; }
 .stock .s-on { background: var(--orange); color: #fff; }
 .stock .s-off { background: #efe9e5; color: #75685f; }
 
-.pw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.pw-card { background: var(--card); border-radius: 16px; overflow: hidden; cursor: pointer; border: 1.5px solid var(--orange-line); transition: transform .2s, box-shadow .2s; }
-.pw-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,.07); }
-.pw-card.on { border-color: var(--orange); }
-.pw-card.selected { box-shadow: 0 0 0 3px var(--orange-line); }
-.pw-thumb { position: relative; aspect-ratio: 16 / 9; background: #eee; }
-.pw-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.pw-badge { position: absolute; top: 9px; left: 9px; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 7px; display: inline-flex; align-items: center; gap: 5px; }
-.pw-card.on .pw-badge { background: var(--orange); color: #fff; }
-.pw-card.on .pw-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: blink 1.4s infinite; }
+.sub-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ink); margin: 0 0 10px; }
+.sub-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); animation: blink 1.4s infinite; }
+.sub-title.sold { color: var(--muted); margin-top: 26px; }
 @keyframes blink { 50% { opacity: .25; } }
-.pw-card.off .pw-thumb img { filter: grayscale(.85) brightness(.92); opacity: .75; }
-.pw-card.off .pw-badge { background: rgba(51,38,30,.8); color: #fff; }
-.pw-info { padding: 10px 13px 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.pw-name { font-weight: 600; font-size: 14.5px; color: var(--ink); }
-.pw-name small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 1px; }
-.pw-more { font-size: 12px; color: var(--orange-deep); font-weight: 500; white-space: nowrap; }
-.pw-card.off .pw-name, .pw-card.off .pw-more { color: #a2958c; }
-
-/* 구성 보기 (누른 카드 줄 바로 아래에 열림) */
-.pw-detail {
-    grid-column: 1 / -1; display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px;
-    background: var(--card); border: 1.5px solid var(--orange); border-radius: 18px; padding: 16px; position: relative;
-    animation: drop .25s ease;
-}
 @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
-.pw-detail img { width: 100%; border-radius: 12px; cursor: zoom-in; aspect-ratio: 16/9; object-fit: cover; }
-.pw-detail h4 { margin: 2px 0 4px; font-size: 17px; font-weight: 700; color: var(--ink); }
-.pw-detail .st { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 6px; margin-bottom: 12px; }
-.pw-detail .st.on { background: var(--orange-soft); color: var(--orange-deep); }
-.pw-detail .st.off { background: #efe9e5; color: #75685f; }
-.pw-detail .comp-title { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-.pw-detail .comp { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-.pw-detail .comp span { font-size: 13px; background: var(--orange-soft); color: var(--ink); padding: 5px 10px; border-radius: 8px; }
-.pw-detail .comp i { font-style: normal; color: var(--orange); font-size: 12px; }
-.pw-detail .close { position: absolute; top: 10px; right: 12px; background: none; border: none; font-size: 20px; color: var(--muted); cursor: pointer; }
-.pw-detail .ask { margin-top: 10px; background: var(--orange); color: #fff; border: none; border-radius: 11px; padding: 11px 16px; font-weight: 600; font-size: 13.5px; cursor: pointer; }
+
+/* 판매중: 크게 */
+.sale-card {
+    display: grid; grid-template-columns: 1.45fr 1fr; gap: 0; background: var(--card);
+    border: 1.5px solid var(--orange); border-radius: 20px; overflow: hidden; margin-bottom: 14px;
+    box-shadow: 0 10px 26px rgba(242,106,36,.08);
+}
+.sale-img { position: relative; aspect-ratio: 16 / 9; cursor: zoom-in; }
+.sale-img img { width: 100%; height: 100%; object-fit: cover; }
+.sale-badge {
+    position: absolute; top: 12px; left: 12px; background: var(--orange); color: #fff;
+    font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 8px;
+}
+.sale-body { padding: 20px 20px 18px; display: flex; flex-direction: column; }
+.sale-body h4 { margin: 0; font-size: 19px; font-weight: 700; color: var(--ink); }
+.sale-body .base { font-size: 13px; color: var(--muted); margin: 3px 0 14px; }
+.comp-title { font-size: 12.5px; font-weight: 600; color: var(--orange-deep); margin-bottom: 8px; }
+.comp { display: flex; flex-wrap: wrap; gap: 6px; }
+.comp span { font-size: 13px; background: var(--orange-soft); color: var(--ink); padding: 6px 10px; border-radius: 8px; line-height: 1.2; }
+.ask { margin-top: auto; align-self: flex-start; background: var(--orange); color: #fff; border: none; border-radius: 11px; padding: 11px 16px; font-weight: 600; font-size: 13.5px; cursor: pointer; }
+.sale-body .comp { margin-bottom: 16px; }
+
+/* 판매완료: 작은 썸네일 */
+.sold-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.sold-item { cursor: zoom-in; }
+.sold-thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #eee; }
+.sold-thumb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.85) brightness(.95); opacity: .75; transition: .2s; }
+.sold-item:hover .sold-thumb img { filter: none; opacity: 1; }
+.sold-thumb span { position: absolute; left: 6px; top: 6px; background: rgba(51,38,30,.78); color: #fff; font-size: 10.5px; padding: 2px 6px; border-radius: 5px; }
+.sold-name { font-size: 12.5px; color: var(--muted); margin-top: 5px; text-align: center; }
 
 .pw-extra { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; margin-top: 14px; }
 .box { background: var(--card); border: 1px solid var(--orange-line); border-radius: var(--radius); padding: 18px; }
@@ -280,8 +278,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
     .hero-body { padding: 22px 20px; }
     .hero-title { font-size: 22px; }
     .go-boxes { grid-template-columns: 1fr; }
-    .pw-extra, .order, .pw-detail { grid-template-columns: 1fr; }
-    .pw-grid { grid-template-columns: repeat(2, 1fr); }
+    .pw-extra, .order, .sale-card { grid-template-columns: 1fr; }
+    .sold-grid { grid-template-columns: repeat(3, 1fr); }
     .steps-bar div { font-size: 0; }
     .steps-bar div b { font-size: 11px; margin: 0; }
     .acc .acc-inner { padding-left: 22px; }
@@ -389,10 +387,13 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
     <section class="sec" id="sec-personal">
         <div class="sec-head">
             <div class="sec-num">03</div>
-            <div><h2 class="sec-title">개인작</h2><p class="sec-sub">사진을 누르면 구성을 볼 수 있어요.</p></div>
+            <div><h2 class="sec-title">개인작</h2><p class="sec-sub">사진을 누르면 크게 볼 수 있어요.</p></div>
             <div class="right stock"><span class="s-on" id="cnt-on">판매중 0</span><span class="s-off" id="cnt-off">판매완료 0</span></div>
         </div>
-        <div class="pw-grid" id="pw-grid"></div>
+        <p class="sub-title"><span class="dot"></span>지금 판매중</p>
+        <div id="sale-list"></div>
+        <p class="sub-title sold">판매완료</p>
+        <div class="sold-grid" id="sold-grid"></div>
 
         <div class="pw-extra">
             <div class="box">
@@ -605,53 +606,32 @@ function openModal(src, ev) {
 })();
 
 /* ---------- 개인작 ---------- */
-const pwSorted = [...personalWorks].sort((a, b) => (a.status === 'sale' ? 0 : 1) - (b.status === 'sale' ? 0 : 1));
 function renderPersonal() {
-    const grid = document.getElementById('pw-grid');
-    grid.innerHTML = pwSorted.map((w, i) => {
-        const on = w.status === 'sale';
-        return `<div class="pw-card ${on ? 'on' : 'off'}" data-i="${i}" onclick="showDetail(${i})">
-            <div class="pw-thumb"><img src="${w.img}" alt="${w.name}" loading="lazy"><span class="pw-badge">${on ? '판매중' : '판매완료'}</span></div>
-            <div class="pw-info">
-                <div class="pw-name">${w.name}${w.base ? `<small>${w.base} 베이스</small>` : ''}</div>
-                <div class="pw-more">구성 보기 ▾</div>
-            </div></div>`;
-    }).join('');
-    const onCnt = personalWorks.filter(w => w.status === 'sale').length;
-    document.getElementById('cnt-on').textContent = '판매중 ' + onCnt;
-    document.getElementById('cnt-off').textContent = '판매완료 ' + (personalWorks.length - onCnt);
+    const sale = personalWorks.filter(w => w.status === 'sale');
+    const sold = personalWorks.filter(w => w.status !== 'sale');
+    document.getElementById('sale-list').innerHTML = sale.length ? sale.map(w => `
+        <div class="sale-card">
+            <div class="sale-img" onclick="openModal('${w.img}', event)"><img src="${w.img}" alt="${w.name}"><span class="sale-badge">판매중</span></div>
+            <div class="sale-body">
+                <h4>${w.name}</h4>
+                <div class="base">${w.base ? w.base + ' 베이스' : ''}</div>
+                <div class="comp-title">구성</div>
+                <div class="comp">${packageItems.map(t => `<span>${t}</span>`).join('')}</div>
+                <button class="ask" onclick="askFor('${w.img}')">이 개인작 문의하기 →</button>
+            </div>
+        </div>`).join('') : '<div class="box" style="text-align:center;color:var(--muted)">지금은 판매중인 개인작이 없어요. 곧 새로운 개인작으로 찾아올게요 ᰔ</div>';
+    document.getElementById('sold-grid').innerHTML = sold.map(w => `
+        <div class="sold-item" onclick="openModal('${w.img}', event)">
+            <div class="sold-thumb"><img src="${w.img}" alt="${w.name}" loading="lazy"><span>판매완료</span></div>
+            <div class="sold-name">${w.name.replace('개인작 ', '')}</div>
+        </div>`).join('');
+    document.getElementById('cnt-on').textContent = '판매중 ' + sale.length;
+    document.getElementById('cnt-off').textContent = '판매완료 ' + sold.length;
 
     const opts = [...packageOptions.map(p => ({ ...p, tag: '', key: '' })),
-                  ...personalWorks.filter(w => w.status === 'sale').map(w => ({ name: `${w.base ? w.base + ' ' : ''}${w.name}`, price: w.price, tag: '<span class="sale-tag">판매중</span>', key: w.img }))];
+                  ...sale.map(w => ({ name: `${w.base ? w.base + ' ' : ''}${w.name}`, price: w.price, tag: '<span class="sale-tag">판매중</span>', key: w.img }))];
     document.getElementById('buy-options').innerHTML = opts.map(o =>
         `<label class="opt"><div class="opt-name"><input type="radio" name="buy_opt" data-key="${o.key}" data-name="${o.name}" data-price="${o.price}" onchange="updateCalc()"> ${o.name} ${o.tag}</div><span class="opt-price">${won(o.price)}</span></label>`).join('');
-}
-let openDetail = -1;
-function showDetail(i) {
-    const grid = document.getElementById('pw-grid');
-    const old = grid.querySelector('.pw-detail');
-    if (old) old.remove();
-    grid.querySelectorAll('.pw-card').forEach(c => c.classList.remove('selected'));
-    if (openDetail === i) { openDetail = -1; return; }
-    openDetail = i;
-    const w = pwSorted[i];
-    const on = w.status === 'sale';
-    const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-    const rowEnd = Math.min(pwSorted.length - 1, Math.floor(i / cols) * cols + cols - 1);
-    const d = document.createElement('div');
-    d.className = 'pw-detail';
-    d.innerHTML = `
-        <img src="${w.img}" alt="${w.name}" onclick="openModal('${w.img}', event)">
-        <div>
-            <h4>${w.name}</h4>
-            <span class="st ${on ? 'on' : 'off'}">${on ? '● 판매중' : '판매완료'}${w.base ? ' · ' + w.base + ' 베이스' : ''}</span>
-            <div class="comp-title">구성</div>
-            <div class="comp">${packageItems.map(t => `<span>${t}</span>`).join('<i>+</i>')}</div>
-            ${on ? `<button class="ask" onclick="askFor('${w.img}')">이 개인작 문의하기 →</button>` : ''}
-        </div>
-        <button class="close" onclick="showDetail(${i})" aria-label="닫기">×</button>`;
-    grid.querySelector(`.pw-card[data-i="${rowEnd}"]`).after(d);
-    grid.querySelector(`.pw-card[data-i="${i}"]`).classList.add('selected');
 }
 function askFor(img) {
     const r = document.querySelector(`input[name="buy_opt"][data-key="${img}"]`);
