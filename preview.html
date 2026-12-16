@@ -296,7 +296,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
         <button data-target="sec-process"><i>02</i>진행 순서</button>
         <button data-target="sec-personal"><i>03</i>개인작</button>
         <button data-target="sec-portfolio"><i>04</i>포트폴리오</button>
-        <button data-target="sec-order"><i>05</i>신청서</button>
+        <button data-target="sec-order"><i>05</i>문의 양식</button>
         <button class="top-btn" data-target="top">▲ 맨 위로</button>
     </div>
 </nav>
@@ -322,7 +322,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
             <div class="go-boxes">
                 <button class="go-box" onclick="go('sec-personal')">판매중 개인작 →<span>구매 가능한 작업 보기</span></button>
                 <button class="go-box" onclick="go('sec-portfolio')">포트폴리오 →<span>지금까지의 작업물</span></button>
-                <button class="go-box" onclick="go('sec-order')">신청서 작성 →<span>견적 확인 후 복사</span></button>
+                <button class="go-box" onclick="go('sec-order')">문의 양식 →<span>견적 확인 후 복사</span></button>
             </div>
         </div>
     </div>
@@ -436,7 +436,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
     <section class="sec" id="sec-order">
         <div class="sec-head">
             <div class="sec-num">05</div>
-            <div><h2 class="sec-title">신청서 작성</h2><p class="sec-sub">단계별로 채우고, 마지막에 복사해서 문의 시 붙여넣어 주세요.</p></div>
+            <div><h2 class="sec-title">문의 양식</h2><p class="sec-sub">단계별로 채우고, 마지막에 복사해서 문의 시 붙여넣어 주세요.</p></div>
         </div>
 
         <div class="order">
@@ -465,11 +465,11 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
                     </div>
                     <div class="field">
                         <label>BOOTH 링크</label>
-                        <input type="text" class="input" id="f_link" placeholder="베이스 아바타, 헤어, 의상 등 링크를 첨부해 주세요.">
+                        <textarea class="input" id="f_link" style="height: 70px; resize: vertical;" placeholder="베이스 아바타, 헤어, 의상 등 링크를 첨부해 주세요. (한 줄에 하나씩)"></textarea>
                     </div>
                     <div class="field">
                         <label>기타 문의사항</label>
-                        <input type="text" class="input" id="f_etc" placeholder="자유롭게 적어주세요.">
+                        <textarea class="input" id="f_etc" style="height: 70px; resize: vertical;" placeholder="자유롭게 적어주세요."></textarea>
                     </div>
                     <label class="event-chk"><input type="checkbox" id="f_event" onchange="updateCalc()"> <span>리뷰 이벤트 참여</span> (실시간 그림자 무료)</label>
                 </div>
@@ -512,7 +512,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
                 <div class="sum-list" id="summary-list">방송 활동명을 먼저 입력해 주세요.</div>
                 <div class="sum-total"><span>예상 합계</span><span id="total-price">0원</span></div>
                 <label class="agree"><input type="checkbox" id="final_agree" onchange="toggleCopyBtn()"><span>필독사항을 다 읽으셨나요? 내용 미숙지로 인해 발생하는 모든 문제는 책임지지 않습니다.</span></label>
-                <button class="copy-btn" id="copy-btn" onclick="copyOrder()" disabled>💜 신청 양식 복사</button>
+                <button class="copy-btn" id="copy-btn" onclick="copyOrder()" disabled>💜 문의 양식 복사</button>
                 <div class="toast" id="toast"></div>
             </aside>
         </div>
@@ -527,8 +527,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
 /* =========================================================
    ✏️ 개인작 목록 — 여기만 고치면 돼요
    status: 'sale' (판매중) / 'sold' (판매완료)
-   price 는 신청서 합계 계산에만 쓰이고 카드에는 안 보여요.
-   판매중인 개인작은 신청서 '구매 옵션'에 자동으로 들어가요.
+   price 는 문의 양식 합계 계산에만 쓰이고 카드에는 안 보여요.
+   판매중인 개인작은 문의 양식 '구매 옵션'에 자동으로 들어가요.
    ========================================================= */
 const personalWorks = [
     { img: '개인작10.png',      name: '개인작 No.10', base: '시나노', price: 230000, status: 'sale' },
@@ -718,10 +718,10 @@ function toggleCopyBtn() {
     btn.disabled = !ok;
 }
 function copyOrder() {
-    const v = id => document.getElementById(id).value || '미입력';
+    const v = id => (document.getElementById(id).value.trim() || '미입력').replace(/\n/g, '\n   ');
     let opt = '';
     document.querySelectorAll('.sum-item').forEach(i => { opt += `- ${i.children[0].textContent} : ${i.children[1].textContent}\n`; });
-    const text = `[쇼니 커미션 신청서]
+    const text = `[쇼니 커미션 문의 양식]
 1. 활동명/주소: ${v('f_name')}
 2. 문의내용: ${v('f_type')}
 3. 스타일: ${v('f_style')}
@@ -738,7 +738,7 @@ ${opt || '- 없음\n'}
         const btn = document.getElementById('copy-btn'), t = document.getElementById('toast');
         btn.textContent = '✓ 복사 완료!';
         t.textContent = '문의 시 붙여넣어 보내주세요 💜'; t.classList.add('show');
-        setTimeout(() => { t.classList.remove('show'); btn.textContent = '💜 신청 양식 복사'; }, 2600);
+        setTimeout(() => { t.classList.remove('show'); btn.textContent = '💜 문의 양식 복사'; }, 2600);
     };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
     else fallbackCopy(text, done);
