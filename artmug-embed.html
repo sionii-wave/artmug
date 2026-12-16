@@ -1,11 +1,15 @@
 <!-- ===== 쇼니 커미션 페이지 (아트머그 본문에 이 코드 전체를 붙여넣기) ===== -->
 <iframe id="shoni-frame" src="https://sionii-wave.github.io/artmug/" style="width: 100%; min-width: 100%; height: 6000px; border: none;" scrolling="no" allow="clipboard-write"></iframe>
+<div id="shoni-zoom" style="display:none; position:fixed; inset:0; z-index:100000; background:rgba(25,15,10,.92); cursor:zoom-out; align-items:center; justify-content:center;"><img alt="" style="max-width:94vw; max-height:92vh; object-fit:contain; border-radius:12px;"><span style="position:absolute; top:14px; right:24px; color:#fff; font-size:38px; line-height:1;">&times;</span></div>
 <div id="shoni-nav" style="display:none; position:fixed; top:120px; z-index:9999; width:150px; background:#fff; border:1px solid #ffe0c9; border-radius:18px; padding:10px 8px; box-shadow:0 8px 24px rgba(51,38,30,.10); font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;"></div>
 <script>
 (function () {
   var ORIGIN = 'https://sionii-wave.github.io';
   var frame = document.getElementById('shoni-frame');
   var nav = document.getElementById('shoni-nav');
+  var zoom = document.getElementById('shoni-zoom');
+  zoom.onclick = function () { zoom.style.display = 'none'; };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') zoom.style.display = 'none'; });
   var secs = [], external = false;
 
   function frameTop() { return frame.getBoundingClientRect().top + window.pageYOffset; }
@@ -14,7 +18,7 @@
     var r = frame.getBoundingClientRect();
     external = (window.innerWidth - r.right) >= 190;
     nav.style.left = (r.right + 24) + 'px';
-    frame.contentWindow.postMessage({ type: 'shoni-hello', external: external }, ORIGIN);
+    frame.contentWindow.postMessage({ type: 'shoni-hello', external: external, zoom: true }, ORIGIN);
     if (!external) nav.style.display = 'none';
     update();
   }
@@ -55,7 +59,15 @@
   }
 
   window.addEventListener('message', function (e) {
-    if (e.origin !== ORIGIN || !e.data || e.data.type !== 'shoni-sections') return;
+    if (e.origin !== ORIGIN || !e.data) return;
+    if (e.data.type === 'shoni-zoom') {
+      if (typeof e.data.src === 'string' && e.data.src.indexOf(ORIGIN + '/') === 0) {
+        zoom.querySelector('img').src = e.data.src;
+        zoom.style.display = 'flex';
+      }
+      return;
+    }
+    if (e.data.type !== 'shoni-sections') return;
     secs = e.data.sections || [];
     render();
   });

@@ -311,8 +311,8 @@ body.ext-nav .wrap > .topbar, body.ext-nav .wrap > .notice-strip, body.ext-nav .
 input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width: 16px; height: 16px; cursor: pointer; flex: none; }
 
 /* 사진 크게 보기 (iframe 안에서도 보이도록 누른 위치 근처에 띄움) */
-#imageModal { display: none; position: absolute; left: 0; right: 0; height: 680px; z-index: 99999; background: rgba(25,15,10,.9); cursor: zoom-out; align-items: center; justify-content: center; }
-#imageModal img { max-width: 94%; max-height: 640px; object-fit: contain; border-radius: 12px; }
+#imageModal { display: none; position: absolute; left: 0; right: 0; height: 760px; z-index: 99999; background: rgba(25,15,10,.9); cursor: zoom-out; align-items: center; justify-content: center; }
+#imageModal img { max-width: 98%; max-height: 730px; object-fit: contain; border-radius: 12px; }
 #imageModal span { position: absolute; top: 14px; right: 22px; color: #fff; font-size: 36px; }
 
 /* ---------- 모바일 ---------- */
@@ -697,10 +697,14 @@ function go(id) {
 }
 function won(n) { return n.toLocaleString() + '원'; }
 function openModal(src, ev) {
+    if (window.parentZoom) {   /* 아트머그 본문 코드가 화면 전체 크기로 띄워 줌 */
+        parent.postMessage({ type: 'shoni-zoom', src: new URL(src, location.href).href }, '*');
+        return;
+    }
     const m = document.getElementById('imageModal');
     const el = ev && ev.currentTarget;
     let top = 0;
-    if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); top = r.top + window.scrollY + r.height / 2 - 340; }
+    if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); top = r.top + window.scrollY + r.height / 2 - 380; }
     m.style.top = Math.max(0, top) + 'px';
     document.getElementById('modalImg').src = src;
     m.style.display = 'flex';
@@ -780,6 +784,7 @@ function openModal(src, ev) {
     window.addEventListener('message', e => {
         if (!e.data || e.data.type !== 'shoni-hello') return;
         external = !!e.data.external;
+        window.parentZoom = !!e.data.zoom;
         nav.style.display = external ? 'none' : '';
         document.body.classList.toggle('ext-nav', external);
         send();
