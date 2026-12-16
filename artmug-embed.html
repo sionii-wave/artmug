@@ -1,0 +1,67 @@
+<!-- ===== 쇼니 커미션 페이지 (아트머그 본문에 이 코드 전체를 붙여넣기) ===== -->
+<iframe id="shoni-frame" src="https://sionii-wave.github.io/artmug/" style="width: 100%; min-width: 100%; height: 5500px; border: none;" scrolling="no" allow="clipboard-write"></iframe>
+<div id="shoni-nav" style="display:none; position:fixed; top:120px; z-index:9999; width:150px; background:#fff; border:1px solid #ffe0c9; border-radius:18px; padding:10px 8px; box-shadow:0 8px 24px rgba(51,38,30,.10); font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;"></div>
+<script>
+(function () {
+  var ORIGIN = 'https://sionii-wave.github.io';
+  var frame = document.getElementById('shoni-frame');
+  var nav = document.getElementById('shoni-nav');
+  var secs = [], external = false;
+
+  function frameTop() { return frame.getBoundingClientRect().top + window.pageYOffset; }
+
+  function hello() {
+    var r = frame.getBoundingClientRect();
+    external = (window.innerWidth - r.right) >= 190;
+    nav.style.left = (r.right + 24) + 'px';
+    frame.contentWindow.postMessage({ type: 'shoni-hello', external: external }, ORIGIN);
+    if (!external) nav.style.display = 'none';
+    update();
+  }
+
+  function btn(html, onClick, extra) {
+    var b = document.createElement('button');
+    b.innerHTML = html;
+    b.style.cssText = 'display:flex;align-items:center;gap:7px;width:100%;background:none;border:none;padding:8px 9px;border-radius:10px;font-size:13px;color:#554439;cursor:pointer;text-align:left;font-family:inherit;' + (extra || '');
+    b.onclick = onClick;
+    return b;
+  }
+
+  function render() {
+    nav.innerHTML = '<div style="font-size:11px;font-weight:600;color:#8a776b;text-align:center;padding:2px 0 8px;border-bottom:1px solid #ffe0c9;margin-bottom:6px;">메뉴</div>';
+    secs.forEach(function (s) {
+      var b = btn('<i style="font-style:normal;font-size:10.5px;color:#c4500f;font-weight:600;width:18px;">' + s.num + '</i>' + s.label,
+        function () { window.scrollTo({ top: frameTop() + s.top - 10, behavior: 'smooth' }); });
+      b.setAttribute('data-id', s.id);
+      nav.appendChild(b);
+    });
+    nav.appendChild(btn('▲ 맨 위로', function () { window.scrollTo({ top: frameTop() - 20, behavior: 'smooth' }); },
+      'justify-content:center;margin-top:6px;border-top:1px solid #ffe0c9;border-radius:0 0 10px 10px;color:#8a776b;font-size:12px;'));
+    update();
+  }
+
+  function update() {
+    if (!external || !secs.length) { nav.style.display = 'none'; return; }
+    var r = frame.getBoundingClientRect();
+    nav.style.display = (r.top < window.innerHeight - 200 && r.bottom > 300) ? 'block' : 'none';
+    var y = -r.top + 200, cur = '';
+    secs.forEach(function (s) { if (s.top <= y) cur = s.id; });
+    [].forEach.call(nav.querySelectorAll('button[data-id]'), function (b) {
+      var on = b.getAttribute('data-id') === cur;
+      b.style.background = on ? '#7a4ff0' : 'none';
+      b.style.color = on ? '#fff' : '#554439';
+      b.querySelector('i').style.color = on ? '#e6dcff' : '#c4500f';
+    });
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.origin !== ORIGIN || !e.data || e.data.type !== 'shoni-sections') return;
+    secs = e.data.sections || [];
+    render();
+  });
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', hello);
+  frame.addEventListener('load', function () { setTimeout(hello, 300); });
+})();
+</script>
+<!-- ===== 여기까지 ===== -->

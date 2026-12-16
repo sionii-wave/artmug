@@ -755,6 +755,30 @@ function openModal(src, ev) {
     markCurrent(0);
 })();
 
+/* ---------- 아트머그 본문 메뉴와 연결 ----------
+   아트머그 본문에 메뉴 코드를 넣으면, 그 메뉴가 이 페이지의 섹션 위치를 받아 가요.
+   본문 메뉴가 켜져 있으면 이 안의 메뉴는 숨겨요. (본문 코드가 없으면 기존 메뉴 그대로) */
+(function parentBridge() {
+    if (window.self === window.top) return;
+    const nav = document.getElementById('sideNav');
+    function sections() {
+        return [...nav.querySelectorAll('.nav-list button[data-target]:not(.top-btn)')]
+            .filter(b => document.getElementById(b.dataset.target))
+            .map(b => ({ id: b.dataset.target, num: b.querySelector('i').textContent, label: b.textContent.replace(b.querySelector('i').textContent, '').trim(),
+                         top: Math.round(document.getElementById(b.dataset.target).getBoundingClientRect().top + window.scrollY) }));
+    }
+    let external = false;
+    function send() { if (external) parent.postMessage({ type: 'shoni-sections', sections: sections() }, '*'); }
+    window.addEventListener('message', e => {
+        if (!e.data || e.data.type !== 'shoni-hello') return;
+        external = !!e.data.external;
+        nav.style.display = external ? 'none' : '';
+        send();
+    });
+    let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(send, 200); }).observe(document.body);
+    window.addEventListener('load', send);
+})();
+
 /* ---------- 개인작 ---------- */
 function renderPersonal() {
     const sale = personalWorks.filter(w => w.status === 'sale');
