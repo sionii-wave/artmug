@@ -18,7 +18,7 @@
     var r = frame.getBoundingClientRect();
     external = (window.innerWidth - r.right) >= 190;
     nav.style.left = (r.right + 24) + 'px';
-    frame.contentWindow.postMessage({ type: 'shoni-hello', external: external, zoom: true }, ORIGIN);
+    frame.contentWindow.postMessage({ type: 'shoni-hello', external: external, zoom: true, goto: true }, ORIGIN);
     if (!external) nav.style.display = 'none';
     update();
   }
@@ -65,6 +65,10 @@
         zoom.querySelector('img').src = e.data.src;
         zoom.style.display = 'flex';
       }
+      return;
+    }
+    if (e.data.type === 'shoni-goto') {
+      if (typeof e.data.top === 'number') window.scrollTo({ top: frameTop() + e.data.top - 10, behavior: 'smooth' });
       return;
     }
     if (e.data.type !== 'shoni-sections') return;
