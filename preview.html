@@ -658,7 +658,7 @@ function renderPersonal() {
     document.getElementById('cnt-off').textContent = '판매완료 ' + sold.length;
 
     const opts = [...packageOptions.map(p => ({ ...p, tag: '', key: '' })),
-                  ...sale.map(w => ({ name: `${w.base ? w.base + ' ' : ''}${w.name}`, price: w.price, tag: '<span class="sale-tag">판매중</span>', key: w.img }))];
+                  ...[...sale].sort((x, y) => parseInt(x.name.replace(/\D/g, '')) - parseInt(y.name.replace(/\D/g, ''))).map(w => ({ name: `${w.base ? w.base + ' ' : ''}${w.name}`, price: w.price, tag: '<span class="sale-tag">판매중</span>', key: w.img }))];
     document.getElementById('buy-options').innerHTML = opts.map(o =>
         `<label class="opt"><div class="opt-name"><input type="radio" name="buy_opt" data-key="${o.key}" data-name="${o.name}" data-price="${o.price}" onchange="updateCalc()"> ${o.name} ${o.tag}</div><span class="opt-price">${won(o.price)}</span></label>`).join('');
 }
