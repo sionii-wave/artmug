@@ -104,7 +104,7 @@ b, strong { font-weight: 700; }
 @media (min-width: 1060px) { .wrap { transform: translateX(-74px); } }
 /* 아트머그 본문 메뉴를 쓸 때: 본문을 iframe 폭에 꽉 차게 */
 body.ext-nav .wrap { max-width: none; transform: none; padding: 40px 56px 60px; }
-body.ext-nav .event-body { grid-template-columns: 1fr 380px; }
+body.ext-nav .event-body { grid-template-columns: 1fr 330px; }
 body.ext-nav .sale-card { grid-template-columns: 1.3fr 1fr; }
 body.ext-nav .order { grid-template-columns: 1fr 350px; }
 body.ext-nav .pw-extra { grid-template-columns: 0.95fr 1.05fr; }
@@ -134,6 +134,8 @@ body.ext-nav .wrap > .topbar, body.ext-nav .wrap > .notice-strip, body.ext-nav .
 .event-main b { color: #d6453b; }
 .event-body { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 .event .list { margin-top: 2px; }
+.event .list li { margin-bottom: 8px; line-height: 1.6; }
+.event .list li::before { top: 9px; }
 .outfits { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .outfit { display: block; text-decoration: none; background: var(--cream); border: 1px solid var(--orange-line); border-radius: 14px; overflow: hidden; transition: .2s; }
 .outfit:hover { border-color: var(--orange); transform: translateY(-2px); }
@@ -405,11 +407,11 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
             <div class="outfits">
                 <a class="outfit" href="https://booth.pm/ko/items/5322533" target="_blank" rel="noopener">
                     <img src="https://booth.pximg.net/c/620x620/3cafeb43-5a51-4b8b-b815-0102fd42dd0f/i/5322533/3cb9af0b-f0d3-4955-9bff-57ba680ca5a0_base_resized.jpg" alt="토끼 산타 원피스" referrerpolicy="no-referrer" loading="lazy">
-                    <div>토끼 산타 원피스<span>POTATO CLOSET · BOOTH ↗</span></div>
+                    <div>토끼 산타 원피스<span>POTATO CLOSET<br>BOOTH에서 보기 ↗</span></div>
                 </a>
                 <a class="outfit" href="https://lollygag.booth.pm/items/9385969" target="_blank" rel="noopener">
                     <img src="https://booth.pximg.net/c/620x620/5141882e-a766-4038-bb53-29c75580b6e3/i/9385969/01bc270b-f71f-4e77-8141-e8628bf656e3_base_resized.jpg" alt="Dear Santa" referrerpolicy="no-referrer" loading="lazy">
-                    <div>Dear Santa<span>Lollygag bloom · BOOTH ↗</span></div>
+                    <div>Dear Santa<span>Lollygag bloom<br>BOOTH에서 보기 ↗</span></div>
                 </a>
             </div>
         </div>
