@@ -551,14 +551,14 @@ const packageOptions = [ { name: '데뷔패키지', price: 230000 } ];
 
 /* 포트폴리오 */
 const pfData = {
-    personal: ['개인작8.png','개인작6.png','시나노개인작7.jpg','시나노개인작5.jpg','시나노개인작4.jpg','시나노개인작3.jpg','시나노개인작1.jpg'],
     debut: ['다혜랑님.png','삐요님.png','오룽지님.png','풍강님.png','몽티님.jpg','이연지다님.jpg'],
+    personal: ['개인작8.png','개인작6.png','시나노개인작7.jpg','시나노개인작5.jpg','시나노개인작4.jpg','시나노개인작3.jpg','시나노개인작1.jpg'],
     facial: ['https://www.youtube.com/embed/uOquder_dEQ','https://www.youtube.com/embed/dJcHGNjItI4','https://www.youtube.com/embed/zYZMQZ6NBx0',
              'https://www.youtube.com/embed/1DPGj2INh8A','https://www.youtube.com/embed/D1CGGES5xwk','https://www.youtube.com/embed/OE_f8nd8HN0'],
     boing: [],
     special: []
 };
-const pfLabels = { all: '전체', personal: '개인작', debut: '데뷔패키지', facial: '페이셜', boing: '뽀잉눈', special: '특수표정' };
+const pfLabels = { personal: '개인작', debut: '데뷔패키지', facial: '페이셜', boing: '뽀잉눈', special: '특수표정' };
 
 /* ---------- 공통 ---------- */
 function go(id) {
@@ -643,14 +643,13 @@ function askFor(img) {
 /* ---------- 포트폴리오 ---------- */
 let pfList = [], pfIdx = 0;
 function renderPfFilters() {
-    const all = Object.values(pfData).flat().length;
-    document.getElementById('pf-filters').innerHTML = ['all', ...Object.keys(pfData)].map(k =>
-        `<button class="filter${k === 'all' ? ' active' : ''}" onclick="setPf('${k}', this)">${pfLabels[k]}<em>${k === 'all' ? all : pfData[k].length}</em></button>`).join('');
+    document.getElementById('pf-filters').innerHTML = Object.keys(pfData).map((k, i) =>
+        `<button class="filter${i === 0 ? ' active' : ''}" onclick="setPf('${k}', this)">${pfLabels[k]}<em>${pfData[k].length}</em></button>`).join('');
 }
 function setPf(key, btn) {
     document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    pfList = key === 'all' ? Object.values(pfData).flat() : pfData[key];
+    pfList = pfData[key];
     pfIdx = 0; showPf();
 }
 function showPf() {
@@ -755,7 +754,7 @@ function fallbackCopy(text, done) {
 /* ---------- 시작 ---------- */
 renderPersonal();
 renderPfFilters();
-pfList = Object.values(pfData).flat();
+pfList = pfData[Object.keys(pfData)[0]];
 showPf();
 goStep(0);
 </script>
