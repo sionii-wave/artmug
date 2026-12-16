@@ -547,15 +547,15 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
                     <div class="guide">견적은 예시 금액이며 상담 후 옵션에 따라 달라질 수 있어요. 요청 사항을 자세히 적어주실수록 원하시는 방향에 더 가까운 작업물을 받아보실 수 있습니다.</div>
                     <div class="field">
                         <label>방송 활동명, 방송국 주소<span class="req">필수</span></label>
-                        <input type="text" class="input" id="f_name" placeholder="데뷔 예정이라면 플랫폼과 시기를 적어주세요." oninput="onNameInput()">
+                        <textarea class="input" id="f_name" style="height: 86px; resize: vertical;" placeholder="방송 활동명 : &#10;방송국 주소 : &#10;데뷔 예정일 : " oninput="onNameInput()"></textarea>
                     </div>
                     <div class="field">
                         <label>문의 내용</label>
-                        <input type="text" class="input" id="f_type" placeholder="개인작 구매, 패키지 진행, 뚜따 등">
+                        <textarea class="input" id="f_type" style="height: 70px; resize: vertical;" placeholder="개인작 구매, 패키지 진행, 뚜따 등"></textarea>
                     </div>
                     <div class="field">
                         <label>원하는 스타일</label>
-                        <textarea class="input" id="f_style" style="height: 70px; resize: vertical;" placeholder="자세히 적어주실수록 상담이 원활해요."></textarea>
+                        <textarea class="input" id="f_style" style="height: 110px; resize: vertical;" placeholder="헤어 스타일과 색상, 메이크업·페이셜 분위기(예: 청순, 시크, 귀여움), 눈매나 눈동자 느낌 등을 자세히 적어주세요.&#10;참고할 수 있는 이미지나 링크가 있다면 함께 보내주시면 원하시는 느낌에 훨씬 가깝게 작업할 수 있어요."></textarea>
                     </div>
                     <div class="field">
                         <label>BOOTH 링크</label>
@@ -847,7 +847,8 @@ function copyOrder() {
     let opt = '';
     document.querySelectorAll('.sum-item').forEach(i => { opt += `- ${i.children[0].textContent} : ${i.children[1].textContent}\n`; });
     const text = `[쇼니 커미션 문의 양식]
-1. 활동명/주소: ${v('f_name')}
+1. 방송 정보:
+   ${v('f_name')}
 2. 문의내용: ${v('f_type')}
 3. 스타일: ${v('f_style')}
 4. BOOTH링크: ${v('f_link')}
