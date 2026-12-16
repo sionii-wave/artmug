@@ -71,6 +71,7 @@ b, strong { font-weight: 700; }
 .hero-title { font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1.4; margin: 0 0 12px; letter-spacing: -0.5px; }
 .hero-title em { font-style: normal; color: var(--orange); }
 .hero-text { font-size: 15px; line-height: 1.8; color: var(--text); margin: 0 0 20px; }
+.hero-text b { color: var(--ink); font-weight: 700; }
 .go-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .go-box {
     background: var(--cream); border: 1px solid var(--orange-line); border-radius: 14px;
@@ -362,7 +363,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
 
     <!-- 상단 바 -->
     <div class="topbar">
-        <div class="topbar-title">작가 쇼니</div>
         <!-- 마감 시 '커미션 마감'으로 바꾸고 dot 색을 #b5aaa2 로 바꿔 주세요 -->
         <div class="open-pill"><span class="dot"></span>커미션 오픈</div>
     </div>
@@ -376,9 +376,9 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
         <div class="hero-body">
             <div class="hero-head">
                 <img src="로고.png" class="hero-logo" alt="쇼니 로고">
-                <h1 class="hero-title">취향에 딱 맞는<br><em>나만의 아바타</em>를 만들어요</h1>
+                <h1 class="hero-title">취향에 딱 맞는<br><em>나만의 아바타</em>를 만들어 드려요</h1>
             </div>
-            <p class="hero-text">안녕하세요, 작가 쇼니입니다.<br>의뢰자님의 취향에 꼭 맞는 아바타를 만들 수 있도록 최선을 다하겠습니다. 편하게 문의 주세요. ৎ₍ ^..^₎ᜑ</p>
+            <p class="hero-text">안녕하세요, <b>작가 쇼니</b>입니다.<br>의뢰자님의 취향에 꼭 맞는 아바타를 만들 수 있도록 최선을 다하겠습니다.<br>버츄얼이 처음이시거나 잘 모르셔도 하나하나 친절하게 안내해 드리니, 부담 없이 편하게 문의 주세요. ৎ₍ ^..^₎ᜑ</p>
             <div class="go-boxes">
                 <button class="go-box" onclick="go('sec-personal')">판매중 개인작 →<span>구매 가능한 작업 보기</span></button>
                 <button class="go-box" onclick="go('sec-portfolio')">포트폴리오 →<span>지금까지의 작업물</span></button>
@@ -402,7 +402,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
                 <li>오른쪽 의상 중 <b>한 벌</b>을 골라 주세요.</li>
                 <li>이벤트 의상은 <b>상호 보유 조건</b>입니다. 작가는 풀패키지를 보유하고 있으니, 의뢰자분은 <b>본인 아바타 대응 의상만</b> 구매해 주시면 됩니다. (구매 확인 후 작업)</li>
                 <li>의상이 <b>대응하지 않는 아바타</b>는 작업이 어렵습니다.</li>
-                <li>크리스마스 당일(12/25)에는 <b>기존 의뢰 이력이 있는 분</b>이 <b>다른 뚜따 작업을 함께 의뢰</b>하실 때만 적용됩니다.<br><span style="color:var(--muted);font-size:13px">예) 이전에 데뷔패키지·개인작을 의뢰하신 아바타에 신규 의상(또는 헤어) + 이벤트 의상 진행</span></li>
+                <li>크리스마스 당일(12/25)에는 <b>기존 의뢰 이력이 있는 분</b>이 <b>다른 뚜따 작업을 함께 의뢰</b>하실 때만 적용됩니다.<br><span style="color:var(--muted);font-size:13px">예) 이전에 의뢰하신 아바타에 신규 의상(또는 헤어) + 이벤트 의상 진행</span></li>
             </ul>
             <div class="outfits">
                 <a class="outfit" href="https://booth.pm/ko/items/5322533" target="_blank" rel="noopener">
