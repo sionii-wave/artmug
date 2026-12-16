@@ -102,6 +102,10 @@ b, strong { font-weight: 700; }
 
 /* 넓은 화면: 본문 옆에 메뉴 / 좁은 화면: 버튼으로 열기 */
 @media (min-width: 1060px) { .wrap { transform: translateX(-74px); } }
+/* 아트머그 본문 메뉴를 쓸 때: 본문을 iframe 폭에 꽉 차게 */
+body.ext-nav .wrap { max-width: none; transform: none; padding: 40px 56px 60px; }
+body.ext-nav .event-body { grid-template-columns: 1fr 380px; }
+body.ext-nav .sale-card { grid-template-columns: 1.3fr 1fr; }
 @media (max-width: 1059px) {
     .topbar { padding-right: 58px; }
     .side-nav { width: auto; padding: 0; background: none; border: none; box-shadow: none; }
@@ -773,6 +777,7 @@ function openModal(src, ev) {
         if (!e.data || e.data.type !== 'shoni-hello') return;
         external = !!e.data.external;
         nav.style.display = external ? 'none' : '';
+        document.body.classList.toggle('ext-nav', external);
         send();
     });
     let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(send, 200); }).observe(document.body);
