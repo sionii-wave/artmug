@@ -202,6 +202,13 @@ b, strong { font-weight: 700; }
 .stage-view { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #f5eee9; }
 .stage-view img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
 .stage-view iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.base-tag {
+    position: absolute; left: 12px; bottom: 12px; z-index: 2; pointer-events: none;
+    background: rgba(255,255,255,.94); color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .5px;
+    padding: 6px 11px; border-radius: 999px; box-shadow: 0 3px 10px rgba(0,0,0,.12);
+}
+.base-tag b { color: var(--ink); font-size: 13px; letter-spacing: 0; margin-left: 4px; }
+.base-tag.top { bottom: auto; top: 12px; }
 .stage-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 500; color: var(--muted); }
 .stage-bar { display: flex; align-items: center; gap: 12px; padding: 12px 6px 4px; }
 .arrow { width: 36px; height: 36px; border-radius: 11px; border: 1px solid var(--orange-line); background: #fff; color: var(--orange-deep); cursor: pointer; font-size: 14px; flex: none; }
@@ -550,11 +557,33 @@ const packageItems = ['맞춤성형', '페이셜', '전용헤어 1', '전용의�
 const packageOptions = [ { name: '데뷔패키지', price: 230000 } ];
 
 /* 포트폴리오 */
+/* ✏️ base: 아바타 베이스 이름 (모르면 '' 로 두면 표시 안 돼요) */
 const pfData = {
-    debut: ['다혜랑님.png','삐요님.png','오룽지님.png','풍강님.png','몽티님.jpg','이연지다님.jpg'],
-    personal: ['개인작8.png','개인작6.png','시나노개인작7.jpg','시나노개인작5.jpg','시나노개인작4.jpg','시나노개인작3.jpg','시나노개인작1.jpg'],
-    facial: ['https://www.youtube.com/embed/uOquder_dEQ','https://www.youtube.com/embed/dJcHGNjItI4','https://www.youtube.com/embed/zYZMQZ6NBx0',
-             'https://www.youtube.com/embed/1DPGj2INh8A','https://www.youtube.com/embed/D1CGGES5xwk','https://www.youtube.com/embed/OE_f8nd8HN0'],
+    debut: [
+        { src: '다혜랑님.png',   base: '' },
+        { src: '삐요님.png',     base: '' },
+        { src: '오룽지님.png',   base: '' },
+        { src: '풍강님.png',     base: '' },
+        { src: '몽티님.jpg',     base: '' },
+        { src: '이연지다님.jpg', base: '' }
+    ],
+    personal: [
+        { src: '개인작8.png',       base: '시나노' },
+        { src: '개인작6.png',       base: '아이리' },
+        { src: '시나노개인작7.jpg', base: '시나노' },
+        { src: '시나노개인작5.jpg', base: '시나노' },
+        { src: '시나노개인작4.jpg', base: '시나노' },
+        { src: '시나노개인작3.jpg', base: '시나노' },
+        { src: '시나노개인작1.jpg', base: '시나노' }
+    ],
+    facial: [
+        { src: 'https://www.youtube.com/embed/uOquder_dEQ', base: '' },
+        { src: 'https://www.youtube.com/embed/dJcHGNjItI4', base: '' },
+        { src: 'https://www.youtube.com/embed/zYZMQZ6NBx0', base: '' },
+        { src: 'https://www.youtube.com/embed/1DPGj2INh8A', base: '' },
+        { src: 'https://www.youtube.com/embed/D1CGGES5xwk', base: '' },
+        { src: 'https://www.youtube.com/embed/OE_f8nd8HN0', base: '' }
+    ],
     boing: [],
     special: []
 };
@@ -657,10 +686,11 @@ function showPf() {
     const n = pfList.length;
     if (!n) view.innerHTML = '<div class="stage-empty">준비중입니다... ᰔ</div>';
     else {
-        const src = pfList[pfIdx];
-        view.innerHTML = src.includes('youtube.com')
+        const { src, base } = pfList[pfIdx];
+        const media = src.includes('youtube.com')
             ? `<iframe src="${src}?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
             : `<img src="${src}" alt="포트폴리오" onclick="openModal('${src}', event)">`;
+        view.innerHTML = media + (base ? `<span class="base-tag ${src.includes('youtube.com') ? 'top' : ''}">베이스 <b>${base}</b></span>` : '');
     }
     document.getElementById('pf-counter').textContent = n ? `${pfIdx + 1} / ${n}` : '0 / 0';
     document.getElementById('pf-progress').style.width = n ? ((pfIdx + 1) / n * 100) + '%' : '0';
