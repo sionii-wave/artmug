@@ -115,6 +115,26 @@ b, strong { font-weight: 700; }
     }
 }
 
+.event {
+    margin-top: 18px; background: var(--card); border: 1.5px solid var(--orange); border-radius: 22px;
+    padding: 22px; position: relative; overflow: hidden;
+}
+.event::before { content: ''; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%; background: var(--orange-soft); }
+.event-top { position: relative; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.event-tag { background: #d6453b; color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 7px; }
+.event-title { font-size: 19px; font-weight: 700; color: var(--ink); margin: 0; }
+.event-date { font-size: 13px; color: var(--orange-deep); font-weight: 600; margin-left: auto; }
+.event-main { position: relative; font-size: 16px; color: var(--ink); margin: 0 0 12px; line-height: 1.6; }
+.event-main b { color: #d6453b; }
+.event-body { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.event .list { margin-top: 2px; }
+.outfits { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.outfit { display: block; text-decoration: none; background: var(--cream); border: 1px solid var(--orange-line); border-radius: 14px; overflow: hidden; transition: .2s; }
+.outfit:hover { border-color: var(--orange); transform: translateY(-2px); }
+.outfit img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.outfit div { padding: 8px 10px; font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.outfit div span { display: block; font-size: 11.5px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+
 /* ---------- 섹션 공통 ---------- */
 .sec { margin-top: 52px; scroll-margin-top: 10px; }
 .sec-head { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
@@ -290,6 +310,9 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
     .hero-logo { height: 59px; }
     .hero-head { gap: 10px; }
     .go-boxes { grid-template-columns: 1fr; }
+    .event-body, .outfits { grid-template-columns: 1fr 1fr; }
+    .event-body { grid-template-columns: 1fr; }
+    .event-date { margin-left: 0; width: 100%; }
     .pw-extra, .order, .sale-card { grid-template-columns: 1fr; }
     .sold-grid { grid-template-columns: repeat(3, 1fr); }
     .steps-bar div { font-size: 0; }
@@ -305,6 +328,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
     <button class="nav-toggle" onclick="document.getElementById('sideNav').classList.toggle('open')" aria-label="메뉴">☰</button>
     <div class="nav-list">
         <div class="side-nav-title">MENU</div>
+        <button data-target="sec-event" class="ev-nav"><i>🎄</i>이벤트</button>
         <button data-target="sec-must"><i>01</i>필독사항</button>
         <button data-target="sec-process"><i>02</i>진행 순서</button>
         <button data-target="sec-personal"><i>03</i>개인작</button>
@@ -342,6 +366,34 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
             </div>
         </div>
     </div>
+
+
+    <!-- 🎄 이벤트 (기간이 지나면 자동으로 숨겨져요) -->
+    <section class="event" id="sec-event" data-end="2026-12-25T23:59:59+09:00">
+        <div class="event-top">
+            <span class="event-tag">EVENT</span>
+            <h2 class="event-title">🎄 크리스마스 이벤트</h2>
+            <span class="event-date">12월 16일(수) ~ 12월 25일(금)</span>
+        </div>
+        <p class="event-main">기간 내 작업물 의뢰 시 <b>크리스마스 의상 뚜따 1벌 무료!</b></p>
+        <div class="event-body">
+            <ul class="list">
+                <li>오른쪽 의상 중 <b>1벌</b>을 골라 주세요.</li>
+                <li>아바타 의상은 <b>상호 보유 조건</b>으로, 구매 확인 후 작업해 드려요.</li>
+                <li>크리스마스 당일(12/25) 의뢰는 <b>뚜따만</b> 가능해요.</li>
+            </ul>
+            <div class="outfits">
+                <a class="outfit" href="https://booth.pm/ko/items/5322533" target="_blank" rel="noopener">
+                    <img src="https://booth.pximg.net/c/620x620/3cafeb43-5a51-4b8b-b815-0102fd42dd0f/i/5322533/3cb9af0b-f0d3-4955-9bff-57ba680ca5a0_base_resized.jpg" alt="토끼 산타 원피스" referrerpolicy="no-referrer" loading="lazy">
+                    <div>토끼 산타 원피스<span>POTATO CLOSET · BOOTH ↗</span></div>
+                </a>
+                <a class="outfit" href="https://lollygag.booth.pm/items/9385969" target="_blank" rel="noopener">
+                    <img src="https://booth.pximg.net/c/620x620/5141882e-a766-4038-bb53-29c75580b6e3/i/9385969/01bc270b-f71f-4e77-8141-e8628bf656e3_base_resized.jpg" alt="Dear Santa" referrerpolicy="no-referrer" loading="lazy">
+                    <div>Dear Santa<span>Lollygag bloom · BOOTH ↗</span></div>
+                </a>
+            </div>
+        </div>
+    </section>
 
     <!-- 01 필독사항 -->
     <section class="sec" id="sec-must">
@@ -596,6 +648,15 @@ const pfData = {
     special: []
 };
 const pfLabels = { personal: '개인작', debut: '데뷔패키지', facial: '페이셜', boing: '뽀잉눈', special: '특수표정' };
+
+/* ---------- 이벤트 기간 끝나면 숨기기 ---------- */
+(function () {
+    const ev = document.getElementById('sec-event');
+    if (ev && new Date() > new Date(ev.dataset.end)) {
+        ev.remove();
+        const n = document.querySelector('.ev-nav'); if (n) n.remove();
+    }
+})();
 
 /* ---------- 공통 ---------- */
 function go(id) {
