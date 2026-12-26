@@ -210,7 +210,7 @@ body.ext-nav .wrap > .topbar, body.ext-nav .wrap > .notice-strip, body.ext-nav .
 .comp { display: flex; flex-wrap: wrap; gap: 9px 8px; }
 .comp span { font-size: 13.5px; background: var(--orange-soft); color: var(--ink); padding: 8px 12px; border-radius: 8px; line-height: 1.2; }
 .ask-row { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; }
-.video-btn { display: inline-flex; align-items: center; background: #fff; color: var(--orange-deep); border: 1.5px solid var(--orange); border-radius: 11px; padding: 10px 15px; font-weight: 600; font-size: 13.5px; text-decoration: none; }
+.video-btn { font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; background: #fff; color: var(--orange-deep); border: 1.5px solid var(--orange); border-radius: 11px; padding: 10px 15px; font-weight: 600; font-size: 13.5px; text-decoration: none; }
 .video-btn:hover { background: var(--orange-soft); }
 .ask { align-self: flex-start; background: var(--orange); color: #fff; border: none; border-radius: 11px; padding: 11px 16px; font-weight: 600; font-size: 13.5px; cursor: pointer; }
 .sale-body .comp { margin-bottom: 0; }
@@ -324,6 +324,12 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
 #imageModal { display: none; position: absolute; left: 0; right: 0; height: 760px; z-index: 99999; background: rgba(25,15,10,.9); cursor: zoom-out; align-items: center; justify-content: center; }
 #imageModal img { max-width: 98%; max-height: 730px; object-fit: contain; border-radius: 12px; }
 #imageModal span { position: absolute; top: 14px; right: 22px; color: #fff; font-size: 36px; }
+#videoModal { display: none; position: absolute; left: 0; right: 0; height: 640px; z-index: 99999; background: rgba(25,15,10,.92); align-items: center; justify-content: center; flex-direction: column; gap: 12px; cursor: zoom-out; }
+#videoModal .vm-box { width: min(92%, 960px); aspect-ratio: 16 / 9; max-height: 540px; background: #000; border-radius: 14px; overflow: hidden; cursor: default; }
+#videoModal iframe { width: 100%; height: 100%; border: 0; display: block; }
+#videoModal .vm-link { color: #ffd9bf; font-size: 13px; text-decoration: none; }
+#videoModal .vm-link:hover { text-decoration: underline; }
+#videoModal .vm-close { position: absolute; top: 12px; right: 22px; color: #fff; font-size: 36px; background: none; border: 0; cursor: pointer; line-height: 1; }
 
 /* ---------- 모바일 ---------- */
 @media (max-width: 760px) {
@@ -637,6 +643,11 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
 </div>
 
 <div id="imageModal" onclick="this.style.display='none'"><img id="modalImg" alt=""><span>&times;</span></div>
+<div id="videoModal" onclick="if (event.target === this) closeVideo()">
+    <button class="vm-close" onclick="closeVideo()" aria-label="닫기">&times;</button>
+    <div class="vm-box"><iframe id="vmFrame" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    <a class="vm-link" id="vmLink" target="_blank" rel="noopener">영상이 안 보이면 유튜브에서 보기 ↗</a>
+</div>
 
 <script>
 /* =========================================================
@@ -646,8 +657,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
    판매중인 개인작은 문의 양식 '구매 옵션'에 자동으로 들어가요.
    ========================================================= */
 const personalWorks = [
-    { img: '개인작10.jpg',      name: '개인작 No.10', base: '시나노', price: 230000, status: 'sale' },
-    { img: '개인작9_5.jpg',       name: '개인작 No.9',  base: '시나노', price: 230000, status: 'sale', video: 'https://youtu.be/Hmxq_DWHT88' },
+    { img: '개인작10.jpg',      name: '개인작 No.10', base: '시나노', price: 230000, status: 'sale', video: '6ESld5eTt1E' },
+    { img: '개인작9_5.jpg',       name: '개인작 No.9',  base: '시나노', price: 230000, status: 'sale', video: 'Hmxq_DWHT88' },
     { img: '개인작8_2.jpg',       name: '개인작 No.8',  base: '시나노',      price: 0,      status: 'sold' },
     { img: '개인작6.png',       name: '개인작 No.6',  base: '아이리',      price: 0,      status: 'sold' },
     { img: '시나노개인작7.jpg', name: '개인작 No.7',  base: '시나노', price: 0,      status: 'sold' },
@@ -720,6 +731,22 @@ if (window.self !== window.top) {
     window.addEventListener('scroll', () => { if (window.scrollY || window.scrollX) window.scrollTo(0, 0); });
 }
 function won(n) { return n.toLocaleString() + '원'; }
+/* 페이셜 영상: 누른 버튼 근처에 페이지 안에서 크게 띄움 (iframe 안이라 화면 고정 대신 버튼 위치 기준) */
+function openVideo(id, ev) {
+    const m = document.getElementById('videoModal');
+    const el = ev && ev.currentTarget;
+    let top = 0;
+    if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); top = r.top + window.scrollY + r.height / 2 - 320; }
+    const maxTop = document.documentElement.scrollHeight - 640;
+    m.style.top = Math.max(0, Math.min(top, maxTop)) + 'px';
+    document.getElementById('vmFrame').src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
+    document.getElementById('vmLink').href = 'https://youtu.be/' + id;
+    m.style.display = 'flex';
+}
+function closeVideo() {
+    document.getElementById('videoModal').style.display = 'none';
+    document.getElementById('vmFrame').src = 'about:blank';
+}
 function openModal(src, ev) {
     if (window.parentZoom) {   /* 아트머그 본문 코드가 화면 전체 크기로 띄워 줌 */
         parent.postMessage({ type: 'shoni-zoom', src: new URL(src, location.href).href }, '*');
@@ -832,7 +859,7 @@ function renderPersonal() {
                 <div class="comp">${packageItems.map(t => `<span>${t}</span>`).join('')}</div>
                 <div class="ask-row">
                     <button class="ask" onclick="askFor('${w.img}')">이 개인작 문의하기 →</button>
-                    ${w.video ? `<a class="video-btn" href="${w.video}" target="_blank" rel="noopener">▶ 페이셜 영상 보기</a>` : ''}
+                    ${w.video ? `<button class="video-btn" onclick="openVideo('${w.video}', event)">▶ 페이셜 영상 보기</button>` : ''}
                 </div>
             </div>
         </div>`).join('') : '<div class="box" style="text-align:center;color:var(--muted)">지금은 판매중인 개인작이 없습니다. 곧 새로운 개인작으로 찾아오겠습니다 ᰔ</div>';
