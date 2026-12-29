@@ -61,7 +61,7 @@ button.notice-strip:hover { background: #ffe9d8; }
 
 /* ---------- 메인 ---------- */
 .hero {
-    display: grid; grid-template-columns: 0.9fr 1.25fr;
+    display: grid; grid-template-columns: 1fr 1.13fr;
     background: var(--card); border-radius: 26px; overflow: hidden;
     border: 1px solid var(--orange-line); box-shadow: 0 10px 30px rgba(196,80,15,.05);
 }
@@ -73,7 +73,7 @@ button.notice-strip:hover { background: #ffe9d8; }
 .hero-logo { position: absolute; top: 18px; right: 20px; height: 58px; width: auto; } /* 소개 카드 오른쪽 위 모서리 */
 .hero-title { font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1.4; margin: 0 0 12px; letter-spacing: -0.5px; }
 .hero-title em { font-style: normal; color: var(--orange); }
-.hero-text { font-size: 15px; line-height: 1.8; color: var(--text); margin: 0 0 20px; }
+.hero-text { font-size: 15px; line-height: 1.8; color: var(--text); margin: 0 0 20px; word-break: keep-all; }
 .hero-text b { color: var(--ink); font-weight: 700; }
 .go-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .go-box {
@@ -392,7 +392,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--purple); width
                 <img src="로고.png" class="hero-logo" alt="쇼니 로고">
                 <h1 class="hero-title">취향을 담아 완성하는<br><em>나만의 아바타</em></h1>
             </div>
-            <p class="hero-text">안녕하세요, <b>작가 쇼니</b>입니다.<br>의뢰자님의 취향에 꼭 맞는 아바타를 만들 수 있도록 최선을 다하겠습니다.<br>버츄얼이 처음이시거나 잘 모르셔도 하나하나 친절하게 안내해 드리니, 부담 없이 편하게 문의 주세요. ৎ₍ ^..^₎ᜑ</p>
+            <p class="hero-text">안녕하세요, <b>작가 쇼니</b>입니다.<br>의뢰자님의 취향에 꼭 맞는 아바타를 만들 수 있도록<br>최선을 다하겠습니다.<br>버츄얼이 처음이시거나 잘 모르셔도 하나하나 친절하게<br>안내해 드리니, 부담 없이 편하게 문의 주세요. ৎ₍ ^..^₎ᜑ</p>
             <div class="go-boxes">
                 <button class="go-box" onclick="go('sec-personal')">판매중 개인작 →<span>구매 가능한 작업 보기</span></button>
                 <button class="go-box" onclick="go('sec-portfolio')">포트폴리오 →<span>지금까지의 작업물</span></button>
